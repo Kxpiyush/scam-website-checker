@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free scam website checker and IP lookup tool. Verify website safety, check HTTPS status, domain age, and get your IP information instantly. Protect yourself from online scams.">
+    <meta name="keywords" content="scam checker, website safety, IP lookup, domain checker, HTTPS checker, WHOIS lookup, online security, scam detection">
+    <meta name="author" content="Scam Website Checker">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Scam Website Checker & IP Lookup - Free Online Safety Tool">
+    <meta property="og:description" content="Verify website safety and check IP information with our free scam detection tool. Get instant safety scores and security analysis.">
+    <meta property="og:type" content="website">
+    <title>Scam Website Checker & IP Lookup - Free Online Safety Tool</title>
+    <!-- Preconnect for faster API calls -->
+    <link rel="preconnect" href="https://ipapi.co">
+    <link rel="dns-prefetch" href="https://ipapi.co">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="container mx-auto px-4 py-6 sm:px-6 lg:px-8 max-w-6xl">
+        <!-- Header -->
+        <header class="text-center mb-8 sm:mb-12">
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-2">
+                Scam Website Checker & IP Lookup
+            </h1>
+            <p class="text-gray-600 text-sm sm:text-base mt-2">
+                Verify website safety and check IP information
+            </p>
+        </header>
+
+        <!-- Website Check Form -->
+        <section class="bg-white rounded-lg shadow-md p-4 sm:p-6 lg:p-8 mb-6">
+            <h2 class="text-xl sm:text-2xl font-semibold text-gray-800 mb-4 sm:mb-6">Check Website</h2>
+            <form id="checkForm" class="space-y-4">
+                <div>
+                    <label for="url" class="block text-sm font-medium text-gray-700 mb-2">
+                        Enter Website URL
+                    </label>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input 
+                            type="url" 
+                            id="url" 
+                            name="url" 
+                            placeholder="https://example.com" 
+                            required
+                            class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition text-sm sm:text-base"
+                        >
+                        <button 
+                            type="submit" 
+                            class="w-full sm:w-auto px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition duration-200 shadow-md hover:shadow-lg active:scale-95"
+                        >
+                            Check Website
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- Results Cards Section -->
+        <section class="mb-6">
+            <h2 class="text-xl sm:text-2xl font-semibold text-gray-800 mb-4 sm:mb-6">Check Results</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <!-- Result Card 1 - Safety Score -->
+                <div class="bg-white rounded-lg shadow-md p-4 sm:p-6 border-l-4 border-indigo-500">
+                    <h3 class="font-semibold text-gray-800 mb-3 text-sm sm:text-base">Safety Score</h3>
+                    <div class="flex items-center justify-center mb-2">
+                        <div id="score-circle" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gray-100 flex items-center justify-center border-4 border-gray-200 transition-all duration-300">
+                            <span id="score-value" class="text-2xl sm:text-3xl font-bold text-gray-400">--</span>
+                        </div>
+                    </div>
+                    <p id="risk-level" class="text-center text-xs sm:text-sm font-medium text-gray-500 mt-2">
+                        Waiting for check...
+                    </p>
+                </div>
+                
+                <!-- Result Card 2 - HTTPS Status -->
+                <div class="bg-white rounded-lg shadow-md p-4 sm:p-6 border-l-4 border-blue-500">
+                    <h3 class="font-semibold text-gray-800 mb-2 text-sm sm:text-base">HTTPS Status</h3>
+                    <p id="https-status" class="text-gray-500 text-xs sm:text-sm">Waiting for check...</p>
+                </div>
+                
+                <!-- Result Card 3 - Domain Age -->
+                <div class="bg-white rounded-lg shadow-md p-4 sm:p-6 border-l-4 border-green-500">
+                    <h3 class="font-semibold text-gray-800 mb-2 text-sm sm:text-base">Domain Age</h3>
+                    <p id="domain-age" class="text-gray-500 text-xs sm:text-sm">Waiting for check...</p>
+                </div>
+                
+                <!-- Result Card 4 - Risk Level -->
+                <div class="bg-white rounded-lg shadow-md p-4 sm:p-6 border-l-4 border-orange-500">
+                    <h3 class="font-semibold text-gray-800 mb-2 text-sm sm:text-base">Risk Level</h3>
+                    <p id="risk-level-card" class="text-gray-500 text-xs sm:text-sm font-semibold">Waiting for check...</p>
+                </div>
+            </div>
+            
+            <!-- Additional Info Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 sm:gap-6 mt-4 sm:mt-6">
+                <!-- Domain Country Card -->
+                <div class="bg-white rounded-lg shadow-md p-4 sm:p-6 border-l-4 border-yellow-500">
+                    <h3 class="font-semibold text-gray-800 mb-2 text-sm sm:text-base">Domain Country</h3>
+                    <p id="domain-country" class="text-gray-500 text-xs sm:text-sm">Waiting for check...</p>
+                </div>
+                
+                <!-- WHOIS Privacy Card -->
+                <div class="bg-white rounded-lg shadow-md p-4 sm:p-6 border-l-4 border-purple-500">
+                    <h3 class="font-semibold text-gray-800 mb-2 text-sm sm:text-base">WHOIS Privacy</h3>
+                    <p id="whois-hidden" class="text-gray-500 text-xs sm:text-sm">Waiting for check...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ad Placeholder: Below Results -->
+        <div class="ad-placeholder mb-6">
+            <div class="bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                <p class="text-xs text-gray-500 uppercase tracking-wide mb-2">Advertisement</p>
+                <div class="bg-white rounded p-4 min-h-[250px] flex items-center justify-center">
+                    <p class="text-gray-400 text-sm">Ad Space - 728x90 or 300x250</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- IP Information Section -->
+        <section class="bg-white rounded-lg shadow-md p-4 sm:p-6 lg:p-8 mb-6">
+            <h2 class="text-xl sm:text-2xl font-semibold text-gray-800 mb-4 sm:mb-6">IP Information</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                    <p class="text-xs sm:text-sm text-gray-500 mb-1">Your IP Address</p>
+                    <p id="ip-address" class="text-sm sm:text-base font-medium text-gray-700">Loading...</p>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                    <p class="text-xs sm:text-sm text-gray-500 mb-1">Location</p>
+                    <p id="ip-location" class="text-sm sm:text-base font-medium text-gray-700">Loading...</p>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                    <p class="text-xs sm:text-sm text-gray-500 mb-1">Country</p>
+                    <p id="ip-country" class="text-sm sm:text-base font-medium text-gray-700">Loading...</p>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                    <p class="text-xs sm:text-sm text-gray-500 mb-1">ISP</p>
+                    <p id="ip-isp" class="text-sm sm:text-base font-medium text-gray-700">Loading...</p>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                    <p class="text-xs sm:text-sm text-gray-500 mb-1">Timezone</p>
+                    <p id="ip-timezone" class="text-sm sm:text-base font-medium text-gray-700">Loading...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ad Placeholder: Between Sections -->
+        <div class="ad-placeholder mb-6">
+            <div class="bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                <p class="text-xs text-gray-500 uppercase tracking-wide mb-2">Advertisement</p>
+                <div class="bg-white rounded p-4 min-h-[250px] flex items-center justify-center">
+                    <p class="text-gray-400 text-sm">Ad Space - 728x90 or 300x250</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEO Content Sections -->
+        <section class="bg-white rounded-lg shadow-md p-6 sm:p-8 lg:p-10 mb-6">
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-6">How Our Scam Website Checker Works</h2>
+            <div class="prose prose-sm sm:prose-base max-w-none text-gray-700 space-y-4">
+                <p>
+                    Our advanced scam website checker analyzes multiple security factors to help you identify potentially dangerous websites. When you enter a website URL, our system performs a comprehensive security analysis in real-time.
+                </p>
+                <p>
+                    The checker examines the website's HTTPS encryption status, verifies the domain's registration details through WHOIS lookup, calculates the domain's age, and identifies the country of registration. This multi-layered approach provides you with a complete picture of a website's trustworthiness before you interact with it.
+                </p>
+                <p>
+                    All checks are performed instantly using secure API connections, ensuring your safety while browsing the web. The results are displayed in an easy-to-understand format with color-coded safety scores, making it simple to identify safe websites from potential scams.
+                </p>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-lg shadow-md p-6 sm:p-8 lg:p-10 mb-6">
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-6">Understanding the Safety Score Calculation</h2>
+            <div class="prose prose-sm sm:prose-base max-w-none text-gray-700 space-y-4">
+                <p>
+                    Our safety score system starts at 100 points and deducts points based on identified risk factors. This transparent scoring method helps you quickly assess a website's security level.
+                </p>
+                <h3 class="text-xl font-semibold text-gray-800 mt-6 mb-3">Score Deductions:</h3>
+                <ul class="list-disc list-inside space-y-2 ml-4">
+                    <li><strong>Domain Age (30 points):</strong> Newly registered domains (less than 6 months old) are more likely to be used for scams. Established domains with longer registration histories are generally more trustworthy.</li>
+                    <li><strong>HTTPS Status (25 points):</strong> Websites without proper HTTPS encryption pose security risks. Secure websites use SSL/TLS certificates to protect your data during transmission.</li>
+                    <li><strong>WHOIS Privacy (20 points):</strong> When domain owners hide their registration information, it can indicate an attempt to conceal their identity, which is a common red flag for scam websites.</li>
+                    <li><strong>High-Risk Country (15 points):</strong> Domains registered in countries known for high cybercrime rates may pose additional security risks.</li>
+                </ul>
+                <h3 class="text-xl font-semibold text-gray-800 mt-6 mb-3">Risk Level Classification:</h3>
+                <ul class="list-disc list-inside space-y-2 ml-4">
+                    <li><strong>Safe (70-100 points):</strong> The website shows good security indicators and is likely safe to use.</li>
+                    <li><strong>Medium Risk (40-69 points):</strong> Exercise caution. The website has some security concerns that warrant careful consideration.</li>
+                    <li><strong>High Risk (0-39 points):</strong> Strong warning. This website has multiple security red flags and should be avoided.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-lg shadow-md p-6 sm:p-8 lg:p-10 mb-6">
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-6">Tips to Avoid Scam Websites</h2>
+            <div class="prose prose-sm sm:prose-base max-w-none text-gray-700 space-y-4">
+                <p>
+                    Protecting yourself from online scams requires vigilance and knowledge. Here are essential tips to help you identify and avoid fraudulent websites:
+                </p>
+                <h3 class="text-xl font-semibold text-gray-800 mt-6 mb-3">1. Check for HTTPS Encryption</h3>
+                <p>
+                    Always look for the padlock icon and "https://" in the website address. Legitimate websites use SSL certificates to encrypt your data. Never enter personal or financial information on sites without HTTPS.
+                </p>
+                <h3 class="text-xl font-semibold text-gray-800 mt-6 mb-3">2. Verify Domain Age and Registration</h3>
+                <p>
+                    Use our checker to verify how long a domain has been registered. Scam websites are often created recently and may have hidden WHOIS information. Established domains with transparent registration details are generally safer.
+                </p>
+                <h3 class="text-xl font-semibold text-gray-800 mt-6 mb-3">3. Examine Website Design and Content</h3>
+                <p>
+                    Scam websites often have poor design, spelling errors, and unprofessional content. Look for inconsistencies, low-quality images, and suspicious contact information. Legitimate businesses invest in professional web design.
+                </p>
+                <h3 class="text-xl font-semibold text-gray-800 mt-6 mb-3">4. Research the Company</h3>
+                <p>
+                    Before making purchases or sharing information, research the company online. Check for reviews, verify contact information, and look for the business on official directories. Be wary of companies with no online presence or only negative reviews.
+                </p>
+                <h3 class="text-xl font-semibold text-gray-800 mt-6 mb-3">5. Watch for Red Flags</h3>
+                <ul class="list-disc list-inside space-y-2 ml-4">
+                    <li>Unrealistic prices or "too good to be true" offers</li>
+                    <li>Pressure tactics or limited-time offers</li>
+                    <li>Requests for unusual payment methods (wire transfers, gift cards, cryptocurrency)</li>
+                    <li>Missing or suspicious contact information</li>
+                    <li>Poor grammar and spelling errors</li>
+                    <li>Requests for excessive personal information</li>
+                </ul>
+                <h3 class="text-xl font-semibold text-gray-800 mt-6 mb-3">6. Use Our Safety Checker</h3>
+                <p>
+                    Before visiting any unfamiliar website, use our free scam checker to analyze its security. The safety score and detailed analysis help you make informed decisions about website trustworthiness.
+                </p>
+                <p class="font-semibold text-gray-900 mt-6">
+                    Remember: When in doubt, don't proceed. It's better to be cautious than to become a victim of online fraud.
+                </p>
+            </div>
+        </section>
+
+        <!-- Footer Ad Placeholder -->
+        <footer class="mt-8 mb-6">
+            <div class="ad-placeholder">
+                <div class="bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                    <p class="text-xs text-gray-500 uppercase tracking-wide mb-2">Advertisement</p>
+                    <div class="bg-white rounded p-4 min-h-[250px] flex items-center justify-center">
+                        <p class="text-gray-400 text-sm">Ad Space - 728x90 or 300x250</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Optimized IP info loading with error handling and caching
+        (function() {
+            'use strict';
+            
+            // Check if IP info is already cached in sessionStorage
+            const cachedIPInfo = sessionStorage.getItem('ip_info');
+            const ipInfoElements = {
+                'ip-address': 'ip',
+                'ip-location': 'city',
+                'ip-country': 'country',
+                'ip-isp': 'isp',
+                'ip-timezone': 'timezone'
+            };
+            
+            function updateIPInfoDisplay(data) {
+                Object.keys(ipInfoElements).forEach(id => {
+                    const element = document.getElementById(id);
+                    if (element) {
+                        element.textContent = data[ipInfoElements[id]] || 'N/A';
+                    }
+                });
+            }
+            
+            function setErrorState() {
+                Object.keys(ipInfoElements).forEach(id => {
+                    const element = document.getElementById(id);
+                    if (element) {
+                        element.textContent = 'Error loading';
+                    }
+                });
+            }
+            
+            // Load IP information automatically when page opens
+            document.addEventListener('DOMContentLoaded', function() {
+                // Use cached data if available (valid for session)
+                if (cachedIPInfo) {
+                    try {
+                        const data = JSON.parse(cachedIPInfo);
+                        updateIPInfoDisplay(data);
+                        return; // Skip API call if cached
+                    } catch (e) {
+                        // Invalid cache, continue to fetch
+                    }
+                }
+                
+                // Fetch with timeout for mobile performance
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 8000); // 8 second timeout
+                
+                fetch('/api/ip-info', {
+                    signal: controller.signal,
+                    headers: {
+                        'Accept': 'application/json',
+                        'Cache-Control': 'max-age=3600'
+                    }
+                })
+                .then(response => {
+                    clearTimeout(timeoutId);
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    // Cache successful response
+                    if (data && !data.error) {
+                        sessionStorage.setItem('ip_info', JSON.stringify(data));
+                        updateIPInfoDisplay(data);
+                    } else {
+                        setErrorState();
+                    }
+                })
+                .catch(error => {
+                    clearTimeout(timeoutId);
+                    if (error.name !== 'AbortError') {
+                        console.error('Error fetching IP info:', error);
+                    }
+                    setErrorState();
+                });
+            });
+        })();
+
+        // Handle website check form submission with debouncing and error handling
+        let checkInProgress = false;
+        let abortController = null;
+        
+        document.getElementById('checkForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Prevent multiple simultaneous requests
+            if (checkInProgress) {
+                return;
+            }
+            
+            const url = document.getElementById('url').value.trim();
+            
+            // Basic URL validation
+            if (!url) {
+                alert('Please enter a valid URL');
+                return;
+            }
+            
+            // Abort any previous request
+            if (abortController) {
+                abortController.abort();
+            }
+            
+            checkInProgress = true;
+            abortController = new AbortController();
+            const submitButton = this.querySelector('button[type="submit"]');
+            
+            // Disable button and show loading state
+            submitButton.disabled = true;
+            submitButton.textContent = 'Checking...';
+            
+            // Reset result displays
+            document.getElementById('https-status').textContent = 'Checking...';
+            document.getElementById('domain-age').textContent = 'Checking...';
+            document.getElementById('domain-country').textContent = 'Checking...';
+            document.getElementById('whois-hidden').textContent = 'Checking...';
+            document.getElementById('risk-level-card').textContent = 'Checking...';
+            
+            // Reset safety score display
+            const scoreCircle = document.getElementById('score-circle');
+            const scoreValue = document.getElementById('score-value');
+            const riskLevel = document.getElementById('risk-level');
+            scoreCircle.className = 'w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gray-100 flex items-center justify-center border-4 border-gray-200 transition-all duration-300';
+            scoreValue.textContent = '--';
+            scoreValue.className = 'text-2xl sm:text-3xl font-bold text-gray-400';
+            riskLevel.textContent = 'Calculating...';
+            riskLevel.className = 'text-center text-xs sm:text-sm font-medium text-gray-500 mt-2';
+            
+            // Make API call with timeout for mobile performance
+            const timeoutId = setTimeout(() => abortController.abort(), 30000); // 30 second timeout
+            
+            fetch('/api/check-website', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({ url: url }),
+                signal: abortController.signal
+            })
+            .then(response => {
+                clearTimeout(timeoutId);
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.error) {
+                    document.getElementById('https-status').textContent = 'Error: ' + data.error;
+                    document.getElementById('domain-age').textContent = 'Error';
+                    document.getElementById('domain-country').textContent = 'Error';
+                    document.getElementById('whois-hidden').textContent = 'Error';
+                    document.getElementById('risk-level-card').textContent = 'Error';
+                    scoreValue.textContent = 'Error';
+                    riskLevel.textContent = 'Error';
+                } else {
+                    // Update results
+                    document.getElementById('https-status').textContent = data.https_status || 'N/A';
+                    document.getElementById('domain-age').textContent = data.domain_age || 'N/A';
+                    document.getElementById('domain-country').textContent = data.domain_country || 'N/A';
+                    
+                    // Format WHOIS hidden status
+                    if (data.whois_hidden === true) {
+                        document.getElementById('whois-hidden').textContent = 'Hidden';
+                    } else if (data.whois_hidden === false) {
+                        document.getElementById('whois-hidden').textContent = 'Visible';
+                    } else {
+                        document.getElementById('whois-hidden').textContent = data.whois_hidden || 'N/A';
+                    }
+                    
+                    // Update safety score display
+                    if (data.safety_score !== null && data.safety_score !== undefined) {
+                        scoreValue.textContent = data.safety_score;
+                        
+                        // Set color based on risk level
+                        let riskLevelText = '';
+                        if (data.risk_level === 'Safe') {
+                            scoreCircle.className = 'w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-green-100 flex items-center justify-center border-4 border-green-500 transition-all duration-300';
+                            scoreValue.className = 'text-2xl sm:text-3xl font-bold text-green-600';
+                            riskLevelText = 'Safe';
+                            riskLevel.className = 'text-center text-xs sm:text-sm font-medium text-green-600 mt-2';
+                        } else if (data.risk_level === 'Medium') {
+                            scoreCircle.className = 'w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-yellow-100 flex items-center justify-center border-4 border-yellow-500 transition-all duration-300';
+                            scoreValue.className = 'text-2xl sm:text-3xl font-bold text-yellow-600';
+                            riskLevelText = 'Medium Risk';
+                            riskLevel.className = 'text-center text-xs sm:text-sm font-medium text-yellow-600 mt-2';
+                        } else if (data.risk_level === 'High') {
+                            scoreCircle.className = 'w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-red-100 flex items-center justify-center border-4 border-red-500 transition-all duration-300';
+                            scoreValue.className = 'text-2xl sm:text-3xl font-bold text-red-600';
+                            riskLevelText = 'High Risk';
+                            riskLevel.className = 'text-center text-xs sm:text-sm font-medium text-red-600 mt-2';
+                        }
+                        riskLevel.textContent = riskLevelText;
+                        document.getElementById('risk-level-card').textContent = riskLevelText;
+                    } else {
+                        scoreValue.textContent = 'N/A';
+                        riskLevel.textContent = 'Unable to calculate';
+                        document.getElementById('risk-level-card').textContent = 'N/A';
+                    }
+                }
+            })
+            .catch(error => {
+                clearTimeout(timeoutId);
+                if (error.name === 'AbortError') {
+                    console.warn('Request aborted or timed out');
+                    document.getElementById('https-status').textContent = 'Timeout';
+                    document.getElementById('domain-age').textContent = 'Timeout';
+                    document.getElementById('domain-country').textContent = 'Timeout';
+                    document.getElementById('whois-hidden').textContent = 'Timeout';
+                    document.getElementById('risk-level-card').textContent = 'Timeout';
+                    scoreValue.textContent = '--';
+                    riskLevel.textContent = 'Request timed out';
+                } else {
+                    console.error('Error:', error);
+                    document.getElementById('https-status').textContent = 'Error';
+                    document.getElementById('domain-age').textContent = 'Error';
+                    document.getElementById('domain-country').textContent = 'Error';
+                    document.getElementById('whois-hidden').textContent = 'Error';
+                    document.getElementById('risk-level-card').textContent = 'Error';
+                    scoreValue.textContent = '--';
+                    riskLevel.textContent = 'Error occurred';
+                }
+            })
+            .finally(() => {
+                // Re-enable button
+                checkInProgress = false;
+                abortController = null;
+                submitButton.disabled = false;
+                submitButton.textContent = 'Check Website';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Render Blueprint for one-click deployment
+services:
+  - type: web
+    name: scam-checker
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: FLASK_DEBUG
+        value: "False"
+    healthCheckPath: /health
